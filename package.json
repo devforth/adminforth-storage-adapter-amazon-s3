@@ -4,6 +4,9 @@
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
   "publishConfig": {
     "access": "public"
   },
@@ -16,10 +19,11 @@
   "license": "MIT",
   "description": "AdminForth storage adapter for Amazon S3.",
   "devDependencies": {
-    "adminforth": "^4.7.3",
-    "semantic-release": "^24.2.1",
+    "adminforth": "^4.28.3",
+    "semantic-release": "^25.0.9",
     "semantic-release-slack-bot": "^4.0.2",
-    "vitest": "^3.2.4"
+    "vitest": "^5.1.2",
+    "typescript": "^7.0.2"
   },
   "repository": {
     "type": "git",
@@ -27,9 +31,8 @@
   },
   "homepage": "https://adminforth.dev/docs/tutorial/Adapters/storage-adapters/#amazon-s3-storage-adapter",
   "dependencies": {
-    "@aws-sdk/client-s3": "^3.800.0",
-    "@aws-sdk/s3-request-presigner": "^3.800.0",
-    "typescript": "^5.7.3"
+    "@aws-sdk/client-s3": "^3.1184.0",
+    "@aws-sdk/s3-request-presigner": "^3.1184.0"
   },
   "peerDependencies": {
     "adminforth": "^4.7.3"
