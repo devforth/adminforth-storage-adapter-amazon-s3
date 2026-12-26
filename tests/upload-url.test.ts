@@ -34,6 +34,14 @@ describe('getUploadSignedUrl', () => {
   });
 });
 
+describe('getDownloadUrl', () => {
+  it('encodes the key in a public link', async () => {
+    const Adapter = (await import('../index.js')).default;
+    const adapter = new Adapter({ ...OPTIONS, s3ACL: 'public-read' } as any);
+    expect(await adapter.getDownloadUrl('photos/50% a#1?.png')).toBe('https://test-bucket.s3.eu-central-1.amazonaws.com/photos/50%25%20a%231%3F.png');
+  });
+});
+
 describe('strictContentType warning', () => {
   it('warns once per process when the option is off', async () => {
     const Adapter = (await import('../index.js')).default;
